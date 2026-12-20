@@ -45,7 +45,9 @@
     </div>
     <div class="hero-visual">
       <div class="photo-card">
-        <img src="assets/Rakib.png" alt="Rakib Al Hasan - App Developer" onerror="this.parentElement.classList.add('no-photo');this.remove()">
+        <button type="button" class="photo-frame" id="photoOpen" aria-label="View full photo of Rakib Al Hasan">
+          <img src="assets/Rakib.png" alt="Rakib Al Hasan - App Developer" onerror="this.closest('.photo-card').classList.add('no-photo');this.closest('.photo-frame').remove()">
+        </button>
         <div class="photo-fallback" aria-hidden="true">RA</div>
         <div class="photo-caption"><strong>Rakib Al Hasan</strong><span>Flutter Developer · Bangladesh</span></div>
       </div>
@@ -122,6 +124,13 @@
     <nav><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
   </div>
 </footer>
+<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Full photo of Rakib Al Hasan" hidden>
+  <button type="button" class="lightbox-close" id="photoClose" aria-label="Close full photo">✕</button>
+  <figure class="lightbox-figure">
+    <img src="assets/Rakib.png" alt="Rakib Al Hasan - full photo">
+    <figcaption>Rakib Al Hasan · Flutter Developer</figcaption>
+  </figure>
+</div>
 <script src="script.js"></script>
 </body>
 </html>

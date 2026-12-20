@@ -121,5 +121,42 @@
     }
   });
 
+  // Photo lightbox: tap hero / navbar photo to view full image
+  var lightbox = document.getElementById("photoLightbox");
+  var photoOpen = document.getElementById("photoOpen");
+  var photoClose = document.getElementById("photoClose");
+  var lastFocus = null;
+  function openPhoto() {
+    lastFocus = document.activeElement;
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    requestAnimationFrame(function () { lightbox.classList.add("open"); });
+    photoClose.focus();
+  }
+  function closePhoto() {
+    lightbox.classList.remove("open");
+    document.body.classList.remove("lightbox-open");
+    setTimeout(function () { lightbox.hidden = true; }, 300);
+    if (lastFocus) lastFocus.focus();
+  }
+  if (photoOpen) photoOpen.addEventListener("click", openPhoto);
+  var brandPhoto = document.querySelector(".brand-photo");
+  if (brandPhoto) {
+    brandPhoto.setAttribute("tabindex", "0");
+    brandPhoto.setAttribute("role", "button");
+    brandPhoto.setAttribute("aria-label", "View full photo of Rakib Al Hasan");
+    brandPhoto.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); openPhoto(); });
+    brandPhoto.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPhoto(); }
+    });
+  }
+  photoClose.addEventListener("click", closePhoto);
+  lightbox.addEventListener("click", function (ev) {
+    if (ev.target === lightbox) closePhoto();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !lightbox.hidden) closePhoto();
+  });
+
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
